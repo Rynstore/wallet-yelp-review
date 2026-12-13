@@ -32,6 +32,13 @@ function checkGate(text: string): void {
   if (text.includes('\n')) {
     throw new Error('Review must be a single line.');
   }
+  // Yelp energy: the line must open with its star rating, one filled
+  // star out of five — generous, given the evidence that follows.
+  const stars = text.slice(0, 5);
+  const filled = [...stars].filter((star) => star === '★').length;
+  if (!/^[★☆]{5}$/.test(stars) || filled !== 1) {
+    throw new Error(`Review must open with a 1-of-5 star rating, got "${stars}".`);
+  }
 }
 
 const review = buildReview(BEATS);
